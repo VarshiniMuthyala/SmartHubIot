@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHub IoT - Sensor Configuration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">
+            <i class="fa-solid fa-building-shield brand-icon"></i> SmartHub IoT
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" class="user-name-display" style="color: #fff;"><i class="fa-regular fa-user"></i> Admin User</a></li>
+            <li><a href="login.html" class="btn-primary" style="padding: 0.5rem 1rem; color: #fff; margin-top: 0">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+                <li><a href="sensors.html" class="active"><i class="fa-solid fa-microchip"></i> Manage Sensors</a></li>
+                <li><a href="#"><i class="fa-solid fa-building"></i> Buildings Setup</a></li>
+                <li><a href="tenants.html"><i class="fa-solid fa-users"></i> Tenant List</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content" style="display: flex; justify-content: center; align-items: flex-start; padding-top: 3rem;">
+            
+            <div class="auth-card" style="max-width: 600px; padding: 2rem;">
+                <h2 style="font-size: 1.5rem;">Sensor Configuration</h2>
+                <p class="subtitle" style="margin-bottom: 1.5rem;">Add a new IoT sensor to your property</p>
+
+                <form id="sensorForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sensor Name / Identifier</label>
+                            <input type="text" class="form-control" placeholder="e.g. Temp-A101">
+                        </div>
+                        <div class="form-group">
+                            <label>Sensor Type</label>
+                            <select class="form-control" id="sensor_type">
+                                <option value="">Select Category</option>
+                                <option value="Temperature">Temperature</option>
+                                <option value="Humidity">Humidity</option>
+                                <option value="Motion">Motion</option>
+                                <option value="Air Quality">Air Quality</option>
+                                <option value="Energy">Energy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Location / Room</label>
+                            <input type="text" class="form-control" placeholder="e.g. Server Room">
+                        </div>
+                        <div class="form-group">
+                            <label>File Upload (Blueprint / Proof)</label>
+                            <input type="file" class="form-control" style="padding: 0.6rem;">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Fields based on sensor type -->
+                    <div id="dynamicFields" style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">Select a sensor type to view configuration options</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Installation Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="window.location.href='dashboard.html'">Save Configuration</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

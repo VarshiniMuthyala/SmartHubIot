@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHub IoT - Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">
+            <i class="fa-solid fa-building-shield brand-icon"></i> SmartHub IoT
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" class="active">Register</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="auth-card">
+            <h2>Create an Account</h2>
+            <p class="subtitle">Join the intelligent building revolution</p>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="John Doe">
+                    <small class="error-message">Name is required</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" class="form-control" id="email" placeholder="john@example.com">
+                        <small class="error-message">Valid email exactly please</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="+1-555-0000">
+                        <small class="error-message">Phone is required</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Building</label>
+                        <select id="building" class="form-control">
+                            <option value="">Select Building</option>
+                            <option value="1">TechTower Alpha</option>
+                            <option value="2">GreenPlex Business Hub</option>
+                            <option value="3">Skyline Center</option>
+                        </select>
+                        <small class="error-message">Please select a building</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Floor</label>
+                        <input type="number" id="floor" class="form-control" placeholder="1-50">
+                        <small class="error-message">Floor is required</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Min 8 characters">
+                        <small class="error-message">Password must be at least 8 chars long</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirm_password" class="form-control" placeholder="Match password">
+                        <small class="error-message">Passwords do not match</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Complete Registration</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

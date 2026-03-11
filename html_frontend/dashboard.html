@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHub IoT - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">
+            <i class="fa-solid fa-building-shield brand-icon"></i> SmartHub IoT
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" class="user-name-display" style="color: #fff;"><i class="fa-regular fa-user"></i> Admin User</a></li>
+            <li><a href="login.html" class="btn-primary" style="padding: 0.5rem 1rem; color: #fff; margin-top: 0">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html" class="active"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+                <li><a href="sensors.html"><i class="fa-solid fa-microchip"></i> Manage Sensors</a></li>
+                <li><a href="#"><i class="fa-solid fa-building"></i> Buildings Setup</a></li>
+                <li><a href="tenants.html"><i class="fa-solid fa-users"></i> Tenant List</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="page-header">
+                <h2>Real-Time Building Analytics</h2>
+            </div>
+            
+            <div class="controls-bar">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" class="form-control" placeholder="Search sensors, buildings...">
+                </div>
+                <select class="form-control" style="width: auto;">
+                    <option value="">All Buildings</option>
+                    <option value="1">TechTower Alpha</option>
+                </select>
+                <select class="form-control" style="width: auto;">
+                    <option value="">All Types</option>
+                    <option value="Temperature">Temperature</option>
+                    <option value="Energy">Energy</option>
+                </select>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card" style="grid-column: span 2;">
+                    <h3>Temperature Over Time</h3>
+                    <div style="height: 250px;">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Energy Usage by Site</h3>
+                    <div style="height: 250px;">
+                        <canvas id="energyChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Sensor Fleet Status</h3>
+                    <div style="height: 250px;">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-muted); font-weight: 500;">Live Sensor Feeds (Updated every 3s)</h3>
+            <div class="sensors-grid">
+                <!-- Data Card 1 -->
+                <div class="sensor-card">
+                    <div class="sensor-header">
+                        <span class="sensor-type"><i class="fa-solid fa-temperature-three-quarters" style="color: #4F46E5;"></i> Server Room A</span>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">Temp-A101</span>
+                    </div>
+                    <div class="sensor-value" id="val-temp">22.5 °C</div>
+                    <div class="sensor-meta">
+                        <span>Floor 1</span>
+                        <span style="color: #10B981;">● Online</span>
+                    </div>
+                </div>
+
+                <!-- Data Card 2 -->
+                <div class="sensor-card alert" id="card-energy">
+                    <div class="sensor-header">
+                        <span class="sensor-type"><i class="fa-solid fa-bolt" style="color: #F59E0B;"></i> Electrical Panel</span>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">Energy-A501</span>
+                    </div>
+                    <div class="sensor-value" id="val-energy">12,500 kWh</div>
+                    <div class="sensor-meta">
+                        <span>Floor 5</span>
+                        <span style="color: #EF4444;" id="meta-energy">● Threshold Alert</span>
+                    </div>
+                </div>
+
+                <!-- Data Card 3 -->
+                <div class="sensor-card" id="card-aqi">
+                    <div class="sensor-header">
+                        <span class="sensor-type"><i class="fa-solid fa-wind" style="color: #3B82F6;"></i> Conf Room 401</span>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">AQI-A401</span>
+                    </div>
+                    <div class="sensor-value" id="val-aqi">95 AQI</div>
+                    <div class="sensor-meta">
+                        <span>Floor 4</span>
+                        <span style="color: #10B981;" id="meta-aqi">● Online</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

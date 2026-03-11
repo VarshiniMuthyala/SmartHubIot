@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHub IoT - Tenant List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tenant-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .tenant-table th, .tenant-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tenant-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .tenant-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+        }
+        .badge-pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: #F59E0B;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">
+            <i class="fa-solid fa-building-shield brand-icon"></i> SmartHub IoT
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" class="user-name-display" style="color: #fff;"><i class="fa-regular fa-user"></i> Admin User</a></li>
+            <li><a href="login.html" class="btn-primary" style="padding: 0.5rem 1rem; color: #fff; margin-top: 0">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+                <li><a href="sensors.html"><i class="fa-solid fa-microchip"></i> Manage Sensors</a></li>
+                <li><a href="#"><i class="fa-solid fa-building"></i> Buildings Setup</a></li>
+                <li><a href="tenants.html" class="active"><i class="fa-solid fa-users"></i> Tenant List</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="page-header">
+                <h2>Tenant Management</h2>
+                <button class="btn-primary" style="width: auto; margin-top: 0; padding: 0.8rem 1.5rem;"><i class="fa-solid fa-plus"></i> Add Tenant</button>
+            </div>
+            
+            <div class="controls-bar">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" class="form-control" placeholder="Search tenants by name or email...">
+                </div>
+                <select class="form-control" style="width: auto;">
+                    <option value="">All Buildings</option>
+                    <option value="1">TechTower Alpha</option>
+                    <option value="2">GreenPlex Business Hub</option>
+                </select>
+                <select class="form-control" style="width: auto;">
+                    <option value="">Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            <div class="auth-card" style="max-width: 100%; padding: 1.5rem;">
+                <table class="tenant-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email Address</th>
+                            <th>Building</th>
+                            <th>Floor(s)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tenant-list-body">
+                        <tr>
+                            <td><div style="font-weight: 500;">Alice Johnson</div><div style="font-size: 0.8rem; color: var(--text-muted);">+1-555-0002</div></td>
+                            <td>alice@tenant.com</td>
+                            <td>TechTower Alpha</td>
+                            <td>5</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>
+                                <a href="#" style="color: var(--primary); margin-right: 10px;"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a href="#" style="color: var(--error);"><i class="fa-solid fa-trash"></i></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><div style="font-weight: 500;">Bob Williams</div><div style="font-size: 0.8rem; color: var(--text-muted);">+1-555-0003</div></td>
+                            <td>bob@tenant.com</td>
+                            <td>GreenPlex Business Hub</td>
+                            <td>3</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>
+                                <a href="#" style="color: var(--primary); margin-right: 10px;"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a href="#" style="color: var(--error);"><i class="fa-solid fa-trash"></i></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><div style="font-weight: 500;">Sarah Connor</div><div style="font-size: 0.8rem; color: var(--text-muted);">+1-555-0004</div></td>
+                            <td>sarah.c@techcorp.com</td>
+                            <td>Skyline Corporate Center</td>
+                            <td>12, 14</td>
+                            <td><span class="badge badge-pending">Pending Info</span></td>
+                            <td>
+                                <a href="#" style="color: var(--primary); margin-right: 10px;"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a href="#" style="color: var(--error);"><i class="fa-solid fa-trash"></i></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><div style="font-weight: 500;">David Smith</div><div style="font-size: 0.8rem; color: var(--text-muted);">+1-555-0005</div></td>
+                            <td>dsmith@innovate.io</td>
+                            <td>TechTower Alpha</td>
+                            <td>8</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>
+                                <a href="#" style="color: var(--primary); margin-right: 10px;"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a href="#" style="color: var(--error);"><i class="fa-solid fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
